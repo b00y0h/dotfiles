@@ -351,8 +351,6 @@ export PATH="/opt/homebrew/lib/ruby/gems/4.0.0/bin:$PATH"
 
 alias lsf="ls -alF"
 # disabled-1password: source /Users/BobbySmith/.config/op/plugins.sh
-unalias gsd 2>/dev/null
-export GSD_CLAUDE_CODE_PERMISSION_MODE=acceptEdits
 
 # export CLAUDE_CODE_USE_BEDROCK=1
 export AWS_REGION=us-east-1
