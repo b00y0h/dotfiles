@@ -180,8 +180,6 @@ brew "ripgrep"
 brew "shpotify"
 # Open agent skills ecosystem
 brew "skills"
-# Monitors sleep, wakeup, and idleness of a Mac
-brew "sleepwatcher", restart_service: :changed
 # SOund eXchange: universal sound sample translator
 brew "sox"
 # Send macOS User Notifications from the command-line
