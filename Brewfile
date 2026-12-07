@@ -2,11 +2,10 @@ tap "algolia/algolia-cli"
 tap "anomalyco/tap", "https://github.com/anomalyco/homebrew-tap.git"
 tap "atlassian/acli"
 tap "aws/tap"
-tap "b00y0h/wakadash"
-tap "b00y0h/wakafetch"
+tap "b00y0h/wakadash", trusted: true
+tap "b00y0h/wakafetch", trusted: true
 tap "ddev/ddev"
 tap "hashicorp/tap"
-tap "homebrew/services"
 tap "jandedobbeleer/oh-my-posh"
 tap "libsql/sqld"
 tap "manaflow-ai/cmux"
@@ -160,8 +159,6 @@ brew "opencv"
 brew "pipx"
 # Fast, disk space efficient package manager
 brew "pnpm"
-# Object-relational database system
-brew "postgresql@14", link: false
 # Framework for managing multi-language pre-commit hooks
 brew "pre-commit"
 # Generic syntax highlighter
@@ -238,16 +235,12 @@ cask "arc"
 cask "bettercapture"
 # Web browser focusing on privacy
 cask "brave-browser"
-# Automated testing of webapps for Google Chrome
-cask "chromedriver"
 # Ghostty-based terminal with vertical tabs and notifications for AI coding agents
 cask "cmux"
-cask "cscreen"
 # Server and cloud storage browser
 cask "cyberduck"
 # Voice and text chat software
 cask "discord"
-cask "fig"
 cask "font-hack-nerd-font"
 # Set of tools to manage resources and applications hosted on Google Cloud
 cask "gcloud-cli"
@@ -275,7 +268,6 @@ cask "wakadash"
 cask "wakafetch"
 # Rust-based terminal
 cask "warp"
-cask "yubico-yubikey-manager"
 cargo "weathr"
 uv "mcp-proxy", source: "git+https://github.com/sparfenyuk/mcp-proxy"
 npm "@composio/ao-cli"
@@ -285,7 +277,6 @@ npm "@lhci/cli"
 npm "@oxappsec/ox-cli"
 npm "aws-cdk"
 npm "bun"
-npm "corepack"
 npm "eslint"
 npm "granola-cli"
 npm "lighthouse"
@@ -295,9 +286,7 @@ npm "node-gyp"
 npm "npm-only-allow"
 npm "opencode-ai"
 npm "opencommit"
-npm "pnpm"
 npm "timeout"
 npm "typescript-language-server"
 npm "typescript"
 npm "vercel"
-npm "web-scraper-analyzer"
