@@ -29,6 +29,8 @@ brew "ansiweather"
 brew "libtiff"
 # New file format for still image compression
 brew "jpeg-xl"
+# Object-relational database system
+brew "postgresql@18", link: false
 # Image format providing lossless and lossy compression for web images
 brew "webp"
 # Utility to check whether MAC addresses are already taken on a LAN
@@ -268,6 +270,8 @@ cask "wakadash"
 cask "wakafetch"
 # Rust-based terminal
 cask "warp"
+# Full-featured companion app to the YubiKey
+cask "yubico-authenticator"
 cargo "weathr"
 uv "mcp-proxy", source: "git+https://github.com/sparfenyuk/mcp-proxy"
 npm "@composio/ao-cli"
