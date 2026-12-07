@@ -148,8 +148,11 @@ aws_profile_prompt() {
     fi
 }
 
-# Add AWS profile to prompt
-PROMPT='$(aws_profile_prompt)'$PROMPT
+# Add AWS profile to prompt (now handled inside clock-prompt.zsh below)
+# PROMPT='$(aws_profile_prompt)'$PROMPT
+
+# Two-line prompt with a live clock and project tool badges
+source ~/.config/zsh/clock-prompt.zsh
 
 # -- Aliases -------------------------------------------------------------------
 source $ZSH_CUSTOM/aliases.zsh
