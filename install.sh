@@ -47,7 +47,7 @@ echo ""
 # The chezmoi scripts will handle:
 # - Installing Homebrew
 # - Installing oh-my-zsh
-# - Running .brew.sh
+# - Installing everything in the Brewfile (brew bundle)
 # - Setting up tools
 # - (Optionally) applying macOS preferences
 chezmoi init --apply "https://github.com/${GITHUB_USER}/dotfiles.git"

@@ -24,17 +24,32 @@ This will:
 2. Clone this repository
 3. Install Homebrew (if needed)
 4. Install Oh My Zsh (if needed)
-5. Install all packages from `.brew.sh`
+5. Install all packages from the `Brewfile`
 6. Set up development tools (fzf, atuin, etc.)
 7. Apply dotfiles to your system
 
 ### What Gets Installed
 
-The `.brew.sh` script installs:
-- CLI tools: tmux, tree, trash, ffmpeg, youtube-dl
-- Development: git, node, python tools
-- macOS apps: Raycast, Git Credential Manager
-- Fonts: Hack Nerd Font
+Everything comes from the `Brewfile`, installed with `brew bundle`:
+- Homebrew taps, command-line tools (formulae) and apps (casks)
+- Global npm, cargo and uv packages
+- Apps install into `~/Tools` instead of `/Applications` (`cask_args appdir`)
+
+chezmoi re-runs the install whenever the `Brewfile` changes, so a package
+added on one Mac lands on the others at the next `chezmoi apply`.
+`brew bundle` only installs what's missing; it never removes anything.
+
+### Updating the package list
+
+After installing or removing something with Homebrew, refresh the list:
+
+```bash
+brewdump          # regenerates ~/Brewfile and re-adds it to chezmoi
+chezmoi cd && git commit -am "Update Brewfile" && git push
+```
+
+`brewdump` (in `aliases.zsh`) skips VS Code extensions and keeps the
+`~/Tools` setting. To install the list by hand: `brew bundle --file=~/Brewfile`.
 
 ### Manual Steps After Setup
 
@@ -109,7 +124,7 @@ git push
 - `.gitignore_global` - Global ignore patterns
 
 ### System Setup
-- `.brew.sh` - Homebrew package installation script
+- `Brewfile` - Homebrew packages and apps (installed with `brew bundle`)
 - `.osx` - macOS system preferences and defaults
 
 ### SSH
@@ -141,7 +156,7 @@ When you run `chezmoi init --apply`, all these scripts execute automatically in 
 
 Fork this repo and customize:
 
-1. Update `.brew.sh` with your preferred packages
+1. Update the `Brewfile` with your preferred packages
 2. Modify `.osx` for your macOS preferences
 3. Customize `.zshrc` and aliases
 4. Update `install.sh` to point to your fork:

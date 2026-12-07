@@ -142,8 +142,14 @@ killp() {
 
 # Refresh the chezmoi-tracked Brewfile after installing/removing packages.
 # Keeps the Brewfile from drifting the way the old .brew.sh script did.
+# Skips VS Code extensions and keeps casks installing into ~/Tools.
 brewdump() {
-    brew bundle dump --file="$HOME/Brewfile" --force && \
-    chezmoi re-add "$HOME/Brewfile" && \
+    local bf="$HOME/Brewfile"
+    brew bundle dump --file="$bf" --force --no-vscode || return
+    if ! grep -q '^cask_args appdir:' "$bf"; then
+        awk '/^tap /{last=NR} {a[NR]=$0} END{for(i=1;i<=NR;i++){print a[i]; if(i==last) print "\n# Install apps into ~/Tools instead of /Applications\ncask_args appdir: \"~/Tools\"\n"}}' \
+            "$bf" > "$bf.tmp" && command mv -f "$bf.tmp" "$bf"
+    fi
+    chezmoi re-add "$bf" && \
     echo "✓ Brewfile refreshed and re-added to chezmoi — commit when ready"
 }
