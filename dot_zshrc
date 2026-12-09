@@ -9,6 +9,10 @@ for _p10k_theme in /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme \
 done
 [[ -z $_p10k_theme ]] && ZSH_PROMPT_STYLE=clock
 
+# Set ctrl-z as the suspend key. Must run before the instant prompt below:
+# after it, the terminal isn't reachable and stty prints "stdin isn't a terminal".
+[[ -t 0 ]] && stty susp '^Z'
+
 # Powerlevel10k instant prompt: draws the prompt right away while the rest of
 # this file loads. Must stay near the top; anything that needs keyboard input
 # (password prompts, [y/n] questions) goes above this block.

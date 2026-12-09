@@ -17,8 +17,8 @@ export GOPATH=$HOME/go
 
 export PATH="$PATH::$GOPATH/bin:$HOME/.rvm/bin" # Add RVM to PATH for scripting
 
-# setting the suspend character to ctrl-z
-stty susp "^Z"
+# (ctrl-z suspend setting moved to the top of ~/.zshrc, above the
+# Powerlevel10k instant prompt, where stty can still reach the terminal)
 
 
 
