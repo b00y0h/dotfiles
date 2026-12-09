@@ -37,6 +37,8 @@ brew "webp"
 brew "arping"
 # Improved shell history for zsh, bash, fish and nushell
 brew "atuin"
+# Zsh theme: fast prompt with instant startup and background git status
+brew "powerlevel10k"
 # Interpreted, interactive, object-oriented programming language
 brew "python@3.13"
 # CLI tool to build, test, debug, and deploy Serverless applications using AWS SAM
