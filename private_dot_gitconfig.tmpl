@@ -1,3 +1,11 @@
+{{- /* Differences between Macs are worked out from the files each one has:
+     - signing key file present: sign every commit with it
+     - no key file: 1Password key, commits not signed by default
+     - ~/.gitconfig-eab present: include the EAB GitLab settings */ -}}
+{{- $keyPath := joinPath .chezmoi.homeDir ".ssh/ssh_key_mbp" -}}
+{{- $signingKeyFile := "" -}}
+{{- if stat $keyPath }}{{ $signingKeyFile = $keyPath }}{{ end -}}
+{{- $hasEab := stat (joinPath .chezmoi.homeDir ".gitconfig-eab") -}}
 [column]
 	ui = auto
 [branch]
@@ -9,7 +17,11 @@
 [user]
 	email = reversetype@gmail.com
 	name = Bob Smith
-	signingkey = /Users/BobbySmith/.ssh/ssh_key_mbp
+{{- if $signingKeyFile }}
+	signingkey = {{ $signingKeyFile }}
+{{- else }}
+	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFG9y2qaU1PU58ZT8WZSPFIGvNGJxjXeRN22/rhnN1lO
+{{- end }}
 [filter "lfs"]
 	process = git-lfs filter-process
 	required = true
@@ -43,7 +55,11 @@
 [gpg]
   format = ssh
 [gpg "ssh"]
-	allowedSignersFile = /Users/BobbySmith/.ssh/allowed_signers
+{{- if $signingKeyFile }}
+	allowedSignersFile = {{ .chezmoi.homeDir }}/.ssh/allowed_signers
+{{- else }}
+  program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
+{{- end }}
 
 
 [credential "https://github.com"]
@@ -60,7 +76,11 @@
 	autocorrect = prompt
 [commit]
 	verbose = true
+{{- if $signingKeyFile }}
   gpgsign = true
+{{- else }}
+	gpgsign = false
+{{- end }}
 [rerere]
 	enabled = true
 	autoupdate = true
@@ -68,12 +88,16 @@
 	autoSquash = true
 	autoStash = true
 	updateRegs = true
+{{- if $hasEab }}
 [includeIf "hasconfig:remote.*.url:git@gitlab.devops.eab.com:*/**"]
-	path = /Users/BobbySmith/.gitconfig-eab
+	path = {{ .chezmoi.homeDir }}/.gitconfig-eab
 [includeIf "hasconfig:remote.*.url:https://gitlab.devops.eab.com/**"]
-	path = /Users/BobbySmith/.gitconfig-eab
+	path = {{ .chezmoi.homeDir }}/.gitconfig-eab
+{{- end }}
 [credential "https://dev.azure.com"]
 	useHttpPath = true
+{{- if $hasEab }}
 [credential "https://gitlab.devops.eab.com"]
 	provider = generic
 	helper = osxkeychain
+{{- end }}

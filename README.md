@@ -120,12 +120,13 @@ git push
 - `.config/nvim/` - Complete Neovim configuration with LSP, plugins, and themes
 
 ### Git
-- `.gitconfig` - Git global configuration
+- `.gitconfig` - Git global configuration (a template: signing and work settings depend on which files the Mac has)
 - `.gitignore_global` - Global ignore patterns
 
 ### System Setup
 - `Brewfile` - Homebrew packages and apps (installed with `brew bundle`)
-- `.osx` - macOS system preferences and defaults
+- `.osx` - macOS system preferences and defaults (offered once per Mac, or run `~/.osx`)
+- `run_onchange_after_35-macos-defaults.sh.tmpl` - Small macOS settings that reach every Mac at its next `chezmoi update`
 
 ### SSH
 - `.ssh/config` - SSH connection configuration
@@ -147,7 +148,7 @@ These must be set up manually on each machine.
 This setup uses [chezmoi](https://www.chezmoi.io/) with automatic run scripts:
 
 1. `run_once_before_*` - Run once before applying dotfiles (install Homebrew, oh-my-zsh)
-2. `run_onchange_after_*` - Run when file content changes (install packages)
+2. `run_onchange_after_*` - Run when file content changes (install packages, apply small macOS settings)
 3. `run_once_after_*` - Run once after applying (setup tools, show manual steps)
 
 When you run `chezmoi init --apply`, all these scripts execute automatically in order.

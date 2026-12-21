@@ -1,0 +1,25 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+
+# Small macOS preferences that every Mac should have.
+#
+# This is a run_onchange_ script: chezmoi re-runs it whenever this file
+# changes, so a setting added here reaches Macs that are already set up at
+# their next `chezmoi update`.
+#
+# It runs without asking, so only add settings that need no sudo, are safe to
+# repeat, and don't close apps. Everything else belongs in ~/.osx.
+
+set -euo pipefail
+
+# Use 24-hour time across the system
+defaults write NSGlobalDomain AppleICUForce24HourTime -bool true
+
+# Set menu bar clock format --> Tue May 22 23:56 (older macOS)
+defaults write com.apple.menuextra.clock "DateFormat" "EEE MMM d  HH:mm"
+
+# Restart the menu bar clock so it picks up the change
+killall ControlCenter >/dev/null 2>&1 || true
+
+echo "✓ macOS defaults applied"
+{{ end -}}
