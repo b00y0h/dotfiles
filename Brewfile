@@ -71,8 +71,6 @@ brew "coreutils"
 brew "direnv"
 # OpenType text shaping engine
 brew "harfbuzz"
-# Command-line interface for Cyberduck (a multi-protocol file transfer tool)
-brew "duck"
 # More intuitive version of du in rust
 brew "dust"
 # Modern, maintained replacement for ls
@@ -133,12 +131,8 @@ brew "libass"
 brew "libmatio"
 # Library for reading RAW files from digital photo cameras
 brew "libraw"
-# Lynx-like WWW browser that supports tables, menus, etc.
-brew "links"
 # Language Server for the Lua language
 brew "lua-language-server"
-# Text-based web browser
-brew "lynx"
 # Mac App Store command-line interface
 brew "mas"
 # MongoDB Shell to connect, configure, query, and work with your MongoDB database
@@ -155,20 +149,12 @@ brew "ncdu"
 brew "neovim"
 # Libraries for security-enabled client and server applications
 brew "nss"
-# High performance message passing library
-brew "open-mpi"
-# Open source computer vision library
-brew "opencv"
 # Execute binaries from Python packages in isolated environments
 brew "pipx"
 # Fast, disk space efficient package manager
 brew "pnpm"
 # Framework for managing multi-language pre-commit hooks
 brew "pre-commit"
-# Generic syntax highlighter
-brew "pygments"
-# Pure Python Vim clone
-brew "pyvim"
 # Ruby version manager
 brew "rbenv"
 # Persistent key-value database, with built-in net interface
@@ -185,10 +171,6 @@ brew "skills"
 brew "sox"
 # Send macOS User Notifications from the command-line
 brew "terminal-notifier"
-# Music Player TUI written in Rust
-brew "termusic"
-# Programmatically correct mistyped console commands
-brew "thefuck"
 # Official tldr client written in Rust
 brew "tlrc"
 # Instant terminal sharing
@@ -203,8 +185,6 @@ brew "tree"
 brew "uv"
 # Vi 'workalike' with many additional features
 brew "vim"
-# Image processing library
-brew "vips"
 # Executes a program periodically, showing output fullscreen
 brew "watch"
 # Internet file retriever
@@ -213,38 +193,20 @@ brew "wget"
 brew "yarn"
 # Tool for managing your YubiKey configuration
 brew "ykman"
-# Scripted uploads to Youtube
-brew "youtubeuploader"
 # Feature-rich command-line audio/video downloader
 brew "yt-dlp"
-# Tracks most-used directories to make cd smarter
-brew "z"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
 # High-performance, schema-free, document-oriented database
 brew "mongodb/brew/mongodb-community"
-# High-performance, schema-free, document-oriented database
-brew "mongodb/brew/mongodb-community@7.0", link: false
-# High-performance, schema-free, document-oriented database
-brew "mongodb/brew/mongodb-community@8.0", link: false
 # Ookla Speedtest
 brew "teamookla/speedtest/speedtest", trusted: true
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # Command-line interface for 1Password
 cask "1password-cli"
-# Chromium based browser
-cask "arc"
-# Screen recorder
-cask "bettercapture"
-# Web browser focusing on privacy
-cask "brave-browser"
 # Ghostty-based terminal with vertical tabs and notifications for AI coding agents
 cask "cmux"
-# Server and cloud storage browser
-cask "cyberduck"
-# Voice and text chat software
-cask "discord"
 cask "font-hack-nerd-font"
 # Set of tools to manage resources and applications hosted on Google Cloud
 cask "gcloud-cli"
@@ -252,25 +214,14 @@ cask "gcloud-cli"
 cask "ghostty"
 # Cross-platform Git credential storage for multiple hosting providers
 cask "git-credential-manager"
-# Terminal built on web technologies
-cask "hyper"
-# AI-powered productivity tool for the command-line
-# WordPress local development tool by Flywheel
-cask "local"
-# Mounts servers and cloud storages as a disk on the desktop
-cask "mountain-duck"
 # Replacement for Docker Desktop
 cask "orbstack"
 # Control your tools with a few keystrokes
 cask "raycast"
-# Dynamic Island-style notifications for Claude Code CLI sessions
-cask "vibe-notch"
 # Open-source code editor
 cask "visual-studio-code"
 cask "wakadash"
 cask "wakafetch"
-# Rust-based terminal
-cask "warp"
 # Full-featured companion app to the YubiKey
 cask "yubico-authenticator"
 cargo "weathr"
