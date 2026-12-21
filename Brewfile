@@ -202,7 +202,7 @@ brew "mongodb/brew/mongodb-community"
 # Ookla Speedtest
 brew "teamookla/speedtest/speedtest", trusted: true
 # Password manager that keeps all passwords secure behind one password
-cask "1password"
+cask "1password", args: { appdir: "/Applications" }
 # Command-line interface for 1Password
 cask "1password-cli"
 # Ghostty-based terminal with vertical tabs and notifications for AI coding agents
