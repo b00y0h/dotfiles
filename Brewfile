@@ -255,7 +255,6 @@ cask "git-credential-manager"
 # Terminal built on web technologies
 cask "hyper"
 # AI-powered productivity tool for the command-line
-cask "kiro-cli"
 # WordPress local development tool by Flywheel
 cask "local"
 # Mounts servers and cloud storages as a disk on the desktop
