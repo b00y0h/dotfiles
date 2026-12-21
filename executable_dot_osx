@@ -15,8 +15,12 @@ while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
 #Auto hide the menu bar
 defaults write NSGlobalDomain _HIHideMenuBar -bool false
 
-# Set menu bar clock format --> Tue May 22 11:56AM
-defaults write com.apple.menuextra.clock "DateFormat" "EEE MMM d  h:mm a"
+# Use 24-hour time across the system
+echo  "Use 24-hour time across the system"
+defaults write NSGlobalDomain AppleICUForce24HourTime -bool true
+
+# Set menu bar clock format --> Tue May 22 23:56
+defaults write com.apple.menuextra.clock "DateFormat" "EEE MMM d  HH:mm"
 
 # Set standby delay to 24 hours (default is 1 hour)
 echo  "Set standby delay to 24 hours (default is 1 hour)"
@@ -709,5 +713,6 @@ done
 
 # Kill the Menubar
 killall -KILL SystemUIServer
+killall ControlCenter > /dev/null 2>&1 # draws the menu bar clock on newer macOS
 
 echo "Done. Note that some of these changes require a logout/restart to take effect."
